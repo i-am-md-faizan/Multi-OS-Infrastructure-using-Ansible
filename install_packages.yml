@@ -1,0 +1,30 @@
+---
+- name: Install httpd on web server
+  hosts: web
+  become: yes
+  tasks:
+    - name: Install Apache (httpd)
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+- name: Install tree on utility server
+  hosts: utility
+  become: yes
+  tasks:
+    - name: Install tree package
+      apt:
+        name: tree
+        state: present
+        update_cache: yes
+
+- name: Install MariaDB on database server
+  hosts: database
+  become: yes
+  tasks:
+    - name: Install MariaDB server
+      apt:
+        name: mariadb-server
+        state: present
+        update_cache: yes
